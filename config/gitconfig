@@ -1,0 +1,54 @@
+# ==============================================================================
+# Modern and Safe Git Configuration
+# File: config/gitconfig
+# ==============================================================================
+
+[color]
+  # Enable terminal color highlights for all standard git outputs
+  ui = auto
+
+[color "diff-highlight"]
+  oldNormal = red bold
+  oldHighlight = red bold 52
+  newNormal = green bold
+  newHighlight = green bold 22
+
+[color "diff"]
+  meta = yellow
+  frag = magenta bold
+  commit = yellow bold
+  old = red bold
+  new = green bold
+  whitespace = red reverse
+
+[core]
+  # Handle cross-platform line endings gracefully (convert CRLF on commit)
+  autocrlf = input
+  # Use standard less with color support as default pager
+  pager = less -F -X
+
+[pull]
+  # Avoid creating merge commits on pull; prefer rebase to keep logs linear
+  rebase = true
+  # Only pull when fast-forward is possible unless explicitly override
+  ff = only
+
+[push]
+  # Push current branch to its matching upstream branch by default
+  default = simple
+  # Prevent pushing to wrong repositories by requiring explicit matching branch setup
+  autoSetupRemote = true
+
+[init]
+  # Standardize default branch name to 'main' for new local repos
+  defaultBranch = main
+
+[merge]
+  # Show common ancestors in conflict markers to simplify manual merging
+  conflictstyle = diff3
+
+[diff]
+  # Detect renames of files automatically
+  renames = copies
+  # Use advanced algorithm to compute readable code diffs
+  algorithm = histogram

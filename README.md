@@ -44,7 +44,7 @@ toolbelt/
 To load the toolbelt into your active terminal session, run:
 
 ```bash
-git clone https://github.com/your-username/toolbelt.git
+git clone https://github.com/baattezu/toolbelt.git
 cd toolbelt
 source bootstrap.sh
 ```
